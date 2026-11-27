@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Personal Browser Lock",
+  "version": "1.0.0",
+  "author": "Abu Torab Mostakim",
+  "homepage_url": "https://github.com/Mostakim15",
+  "description": "Lightweight, secure, personal-use browser lock extension to protect browsing sessions with a master password.",
+  "permissions": [
+    "storage",
+    "idle",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Personal Browser Lock",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/lock-overlay.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
